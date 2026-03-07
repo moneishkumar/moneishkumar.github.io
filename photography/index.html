@@ -11,28 +11,70 @@
     <header>
         <div class="container">
             <nav>
-                <div class="logo">Moneish Kumar</div>
-                <ul>
+                <a class="logo" href="../index.html">Moneish Kumar</a>
+                <ul class="nav-links">
                     <li><a href="../index.html">Home</a></li>
                     <li><a href="../blog/index.html">Blog</a></li>
                     <li><a href="../tech/index.html">Tech</a></li>
                     <li><a href="index.html">Photography</a></li>
+                    <li><a href="https://www.linkedin.com/in/moneishkumar/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="../images/moneish_kumar_cv.pdf" target="_blank" class="nav-cta">CV</a></li>
                 </ul>
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </button>
             </nav>
         </div>
     </header>
 
     <main class="container">
-        <section>
+        <div class="page-header">
             <h1>Photography</h1>
-            <p>Capturing moments through my lens.</p>
-        </section>
+            <p>Moments captured along the way. Click any photo to expand.</p>
+        </div>
+
+        <div class="photo-grid">
+            <div class="photo-item">
+                <img src="../images/me.jpg" alt="Portrait">
+                <span class="photo-caption">Portrait</span>
+            </div>
+            <div class="photo-item">
+                <img src="../images/me2.jpg" alt="Candid">
+                <span class="photo-caption">Candid</span>
+            </div>
+            <div class="photo-item">
+                <img src="../images/banner.jpg" alt="Landscape">
+                <span class="photo-caption">Landscape</span>
+            </div>
+            <div class="photo-item">
+                <img src="../images/avatar.jpg" alt="Street">
+                <span class="photo-caption">Street</span>
+            </div>
+            <div class="photo-item">
+                <img src="../images/circle_image.jpg" alt="Profile">
+                <span class="photo-caption">Profile</span>
+            </div>
+        </div>
     </main>
+
+    <!-- Lightbox overlay -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+        <button class="lightbox-close" aria-label="Close">&times;</button>
+        <img class="lightbox-img" src="" alt="">
+        <span class="lightbox-caption"></span>
+    </div>
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 Moneish Kumar.</p>
+            <div class="footer-links">
+                <a href="mailto:moneish04@gmail.com">Email</a>
+                <a href="https://github.com/moneishkumar" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/moneishkumar/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+            <p>&copy; 2026 Moneish Kumar</p>
         </div>
     </footer>
+
+    <script src="../assets/js/main.js"></script>
 </body>
 </html>

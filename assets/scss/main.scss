@@ -12,16 +12,16 @@ body {
   line-height: $line-height;
   color: $text-color;
   background-color: $background-color;
-  padding-top: 80px; // Space for fixed header
+  padding-top: 70px;
 }
 
 a {
   color: $accent-color;
   text-decoration: none;
   transition: opacity 0.2s ease;
-  
+
   &:hover {
-    opacity: 0.8;
+    opacity: 0.75;
   }
 }
 
@@ -31,7 +31,7 @@ a {
   padding: 0 $spacing-unit;
 }
 
-// Navigation Bar
+// ── Navigation ──────────────────────────────────────────────────────────────
 header {
   position: fixed;
   top: 0;
@@ -39,94 +39,170 @@ header {
   background: $background-color;
   border-bottom: 1px solid $border-color;
   z-index: 1000;
-  
+
   nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
     height: 70px;
-    
+
     .logo {
       font-weight: 700;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       color: $primary-color;
+      text-decoration: none;
     }
-    
-    ul {
+
+    .nav-links {
       display: flex;
       list-style: none;
-      
-      li {
-        margin-left: 2rem;
-        
-        a {
-          color: $secondary-color;
-          font-weight: 500;
-          font-size: 0.95rem;
-          
+      align-items: center;
+      gap: 0.5rem;
+
+      li a {
+        color: $secondary-color;
+        font-weight: 500;
+        font-size: 0.9rem;
+        padding: 0.35rem 0.6rem;
+        border-radius: 4px;
+        transition: color 0.2s ease, background 0.2s ease;
+
+        &:hover {
+          color: $accent-color;
+          opacity: 1;
+        }
+
+        &.nav-cta {
+          color: $accent-color;
+          border: 1px solid $accent-color;
+          padding: 0.3rem 0.75rem;
+
           &:hover {
-            color: $accent-color;
+            background: $accent-color;
+            color: #fff;
           }
         }
       }
     }
+
+    // Hamburger button (hidden on desktop)
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+
+      span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: $primary-color;
+        transition: all 0.3s ease;
+      }
+
+      &.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      &.open span:nth-child(2) { opacity: 0; }
+      &.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
   }
 }
 
-// Main Sections
+// ── Intro / Bio ──────────────────────────────────────────────────────────────
+.intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+  padding: 3rem 0 2rem;
+
+  .intro-text {
+    flex: 1;
+
+    h1 {
+      font-size: 2rem;
+      color: $primary-color;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      margin-bottom: 0.85rem;
+      font-size: 0.95rem;
+    }
+  }
+
+  .intro-image {
+    flex: 0 0 180px;
+
+    img {
+      width: 100%;
+      border-radius: 50%;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+  }
+}
+
+// ── Section headers ──────────────────────────────────────────────────────────
 section {
   padding: $spacing-unit 0;
-  margin-bottom: $spacing-unit;
-  
-  h1 {
-    font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+
+  h2 {
+    font-size: 1.4rem;
     color: $primary-color;
     margin-bottom: 1rem;
+    border-bottom: 2px solid $accent-color;
+    padding-bottom: 0.4rem;
+    display: inline-block;
   }
-  
-  h2 {
-    font-size: 1.5rem;
-    color: $secondary-color;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    border-bottom: 1px solid $border-color;
-    padding-bottom: 0.5rem;
+
+  &.alt-bg {
+    background: $section-bg;
+    padding: $spacing-unit;
+    border-radius: 8px;
   }
 }
 
-// Papers List
+// ── Paper / Project cards ────────────────────────────────────────────────────
 .paper {
   display: flex;
   gap: 2rem;
   margin-bottom: 2.5rem;
-  
+
   .paper-image {
-    flex: 0 0 200px;
+    flex: 0 0 180px;
+
     img {
       width: 100%;
       border-radius: 4px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
   }
-  
+
   .paper-content {
     flex: 1;
+
     .paper-title {
       font-weight: 600;
-      font-size: 1.1rem;
+      font-size: 1rem;
       margin-bottom: 0.4rem;
       display: block;
+      color: $primary-color;
     }
+
     .paper-authors {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: $secondary-color;
       margin-bottom: 0.4rem;
     }
+
     .paper-venue {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-style: italic;
       color: $muted-text;
     }
+
     .paper-links {
       margin-top: 0.5rem;
       font-size: 0.85rem;
@@ -134,22 +210,256 @@ section {
   }
 }
 
-// Footer
-footer {
-  text-align: center;
-  padding: 4rem 0 2rem;
-  color: $muted-text;
-  font-size: 0.85rem;
+// ── Blog post cards ──────────────────────────────────────────────────────────
+.post-list {
+  list-style: none;
+  margin-top: 1.5rem;
 }
 
-@media (max-width: 600px) {
-  body { padding-top: 60px; }
-  header nav {
-    flex-direction: column;
-    height: auto;
-    padding: 1rem 0;
-    
-    ul li { margin: 0.5rem 1rem; }
+.post-card {
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    border-color: $accent-color;
   }
-  .paper { flex-direction: column; gap: 1rem; }
+
+  .post-meta {
+    font-size: 0.8rem;
+    color: $muted-text;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .post-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: $primary-color;
+    margin-bottom: 0.5rem;
+    display: block;
+
+    &:hover {
+      color: $accent-color;
+      opacity: 1;
+    }
+  }
+
+  .post-excerpt {
+    font-size: 0.92rem;
+    color: $secondary-color;
+    line-height: 1.55;
+  }
+
+  .post-tags {
+    margin-top: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    background: #e8f0fb;
+    color: $accent-color;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+}
+
+// ── Photography grid ─────────────────────────────────────────────────────────
+.photo-intro {
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  color: $secondary-color;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.photo-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: $border-color;
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .photo-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+    color: #fff;
+    font-size: 0.82rem;
+    padding: 1.5rem 0.75rem 0.6rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover img { transform: scale(1.04); }
+  &:hover .photo-caption { opacity: 1; }
+}
+
+// JS-powered lightbox
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.92);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  &.open { display: flex; }
+
+  .lightbox-img {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2.5rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+
+    &:hover { opacity: 1; }
+  }
+
+  .lightbox-caption {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.88rem;
+    margin-top: 0.75rem;
+    text-align: center;
+  }
+}
+
+// ── Footer ────────────────────────────────────────────────────────────────────
+footer {
+  background: $section-bg;
+  border-top: 1px solid $border-color;
+  text-align: center;
+  padding: 2rem 0;
+  color: $muted-text;
+  font-size: 0.85rem;
+  margin-top: 3rem;
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+
+    a {
+      color: $muted-text;
+
+      &:hover {
+        color: $accent-color;
+      }
+    }
+  }
+}
+
+// ── Page header (sub-pages) ───────────────────────────────────────────────────
+.page-header {
+  padding: 2.5rem 0 1.5rem;
+  border-bottom: 1px solid $border-color;
+  margin-bottom: 2rem;
+
+  h1 {
+    font-size: 2rem;
+    color: $primary-color;
+    margin-bottom: 0.4rem;
+  }
+
+  p {
+    color: $secondary-color;
+    font-size: 0.95rem;
+  }
+}
+
+// ── Mobile ────────────────────────────────────────────────────────────────────
+@media (max-width: 640px) {
+  body { padding-top: 60px; }
+
+  header nav {
+    height: 60px;
+
+    .nav-toggle { display: flex; }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: $background-color;
+      border-bottom: 1px solid $border-color;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1rem $spacing-unit;
+      gap: 0.25rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+      &.open { display: flex; }
+
+      li a.nav-cta { margin-top: 0.5rem; }
+    }
+  }
+
+  .intro {
+    flex-direction: column-reverse;
+    gap: 1.5rem;
+    padding: 2rem 0 1rem;
+
+    .intro-image {
+      flex: 0 0 auto;
+      width: 120px;
+      margin: 0 auto;
+    }
+  }
+
+  .paper {
+    flex-direction: column;
+    gap: 1rem;
+
+    .paper-image { flex: 0 0 auto; }
+  }
+
+  .photo-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 400px) {
+  .photo-grid { grid-template-columns: 1fr; }
 }

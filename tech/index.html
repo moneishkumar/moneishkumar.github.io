@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tech Blog | Moneish Kumar</title>
+    <title>Tech Notes | Moneish Kumar</title>
     <link rel="stylesheet" href="../assets/css/main.css">
     <link rel="icon" type="image/png" href="../images/circle_image-modified.png">
 </head>
@@ -11,28 +11,86 @@
     <header>
         <div class="container">
             <nav>
-                <div class="logo">Moneish Kumar</div>
-                <ul>
+                <a class="logo" href="../index.html">Moneish Kumar</a>
+                <ul class="nav-links">
                     <li><a href="../index.html">Home</a></li>
                     <li><a href="../blog/index.html">Blog</a></li>
                     <li><a href="index.html">Tech</a></li>
                     <li><a href="../photography/index.html">Photography</a></li>
+                    <li><a href="https://www.linkedin.com/in/moneishkumar/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="../images/moneish_kumar_cv.pdf" target="_blank" class="nav-cta">CV</a></li>
                 </ul>
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </button>
             </nav>
         </div>
     </header>
 
     <main class="container">
-        <section>
-            <h1>Tech Blog</h1>
-            <p>Sharing my technical insights and research notes.</p>
-        </section>
+        <div class="page-header">
+            <h1>Tech Notes</h1>
+            <p>Short writeups on tools, techniques, and implementation details I find useful.</p>
+        </div>
+
+        <ul class="post-list">
+            <li class="post-card">
+                <div class="post-meta">February 2026</div>
+                <a class="post-title" href="#">Setting Up a Fast PyTorch Development Environment with uv</a>
+                <p class="post-excerpt">
+                    <code>uv</code> is the fastest Python package manager I have used. Here is my current setup
+                    for deep learning projects — virtual envs, CUDA wheels, and reproducible lockfiles without
+                    the conda overhead.
+                </p>
+                <div class="post-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">PyTorch</span>
+                    <span class="tag">Tooling</span>
+                </div>
+            </li>
+
+            <li class="post-card">
+                <div class="post-meta">December 2025</div>
+                <a class="post-title" href="#">Writing CUDA Kernels for Custom Differentiable Operations</a>
+                <p class="post-excerpt">
+                    When PyTorch's built-in ops aren't fast enough, you write your own. I walk through a
+                    minimal example of a custom CUDA extension with a forward + backward pass, registered
+                    as a <code>torch.autograd.Function</code>.
+                </p>
+                <div class="post-tags">
+                    <span class="tag">CUDA</span>
+                    <span class="tag">PyTorch</span>
+                    <span class="tag">Performance</span>
+                </div>
+            </li>
+
+            <li class="post-card">
+                <div class="post-meta">September 2025</div>
+                <a class="post-title" href="#">Understanding Trilinear Interpolation in 3D Feature Grids</a>
+                <p class="post-excerpt">
+                    Feature grids are central to Instant-NGP and many fast NeRF variants. This note explains
+                    the math of trilinear interpolation and how to implement it efficiently in vectorized PyTorch.
+                </p>
+                <div class="post-tags">
+                    <span class="tag">3D Vision</span>
+                    <span class="tag">Math</span>
+                    <span class="tag">NeRF</span>
+                </div>
+            </li>
+        </ul>
     </main>
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 Moneish Kumar.</p>
+            <div class="footer-links">
+                <a href="mailto:moneish04@gmail.com">Email</a>
+                <a href="https://github.com/moneishkumar" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/moneishkumar/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+            <p>&copy; 2026 Moneish Kumar</p>
         </div>
     </footer>
+
+    <script src="../assets/js/main.js"></script>
 </body>
 </html>

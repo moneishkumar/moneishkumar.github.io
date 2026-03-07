@@ -11,28 +11,83 @@
     <header>
         <div class="container">
             <nav>
-                <div class="logo">Moneish Kumar</div>
-                <ul>
+                <a class="logo" href="../index.html">Moneish Kumar</a>
+                <ul class="nav-links">
                     <li><a href="../index.html">Home</a></li>
                     <li><a href="index.html">Blog</a></li>
                     <li><a href="../tech/index.html">Tech</a></li>
                     <li><a href="../photography/index.html">Photography</a></li>
+                    <li><a href="https://www.linkedin.com/in/moneishkumar/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="../images/moneish_kumar_cv.pdf" target="_blank" class="nav-cta">CV</a></li>
                 </ul>
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </button>
             </nav>
         </div>
     </header>
 
     <main class="container">
-        <section>
+        <div class="page-header">
             <h1>Blog</h1>
-            <p>Welcome to my personal blog. Posts coming soon.</p>
-        </section>
+            <p>Thoughts on research, technology, and life.</p>
+        </div>
+
+        <ul class="post-list">
+            <li class="post-card">
+                <div class="post-meta">March 2026</div>
+                <a class="post-title" href="#">On Learning 3D Representations: From NeRF to Gaussian Splatting</a>
+                <p class="post-excerpt">
+                    Neural Radiance Fields changed how we think about 3D scene representation. Two years on,
+                    3D Gaussian Splatting offers real-time rendering at comparable quality. I trace the key ideas
+                    behind both and why the field moved so quickly.
+                </p>
+                <div class="post-tags">
+                    <span class="tag">3D Vision</span>
+                    <span class="tag">NeRF</span>
+                    <span class="tag">Research</span>
+                </div>
+            </li>
+
+            <li class="post-card">
+                <div class="post-meta">January 2026</div>
+                <a class="post-title" href="#">What Makes a Good Research Internship?</a>
+                <p class="post-excerpt">
+                    Having gone through both academic and industry research programs, I reflect on what separates
+                    a transformative research internship from a mediocre one — and what I wish I had known going in.
+                </p>
+                <div class="post-tags">
+                    <span class="tag">Career</span>
+                    <span class="tag">Research</span>
+                </div>
+            </li>
+
+            <li class="post-card">
+                <div class="post-meta">October 2025</div>
+                <a class="post-title" href="#">From IIIT-H to CMU: Navigating the Grad School Application</a>
+                <p class="post-excerpt">
+                    A candid walkthrough of my graduate school application process — the SOPs, the cold emails,
+                    the rejections, and what ultimately worked.
+                </p>
+                <div class="post-tags">
+                    <span class="tag">Grad School</span>
+                    <span class="tag">CMU</span>
+                </div>
+            </li>
+        </ul>
     </main>
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 Moneish Kumar.</p>
+            <div class="footer-links">
+                <a href="mailto:moneish04@gmail.com">Email</a>
+                <a href="https://github.com/moneishkumar" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/moneishkumar/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+            <p>&copy; 2026 Moneish Kumar</p>
         </div>
     </footer>
+
+    <script src="../assets/js/main.js"></script>
 </body>
 </html>
