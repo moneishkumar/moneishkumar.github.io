@@ -7,16 +7,9 @@
   var current = null;
   var queued = false;
 
-  cards.forEach(function (card) {
-    var marker = document.createElement('span');
-    marker.className = 'paper-focus-marker';
-    marker.setAttribute('aria-hidden', 'true');
-    marker.textContent = 'In focus';
-    card.appendChild(marker);
-  });
-
   function select(card) {
     if (card === current) return;
+    section.classList.toggle('has-focused-paper', Boolean(card));
     cards.forEach(function (item) {
       item.classList.toggle('is-focused', item === card);
     });

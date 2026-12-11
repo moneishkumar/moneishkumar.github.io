@@ -1,7 +1,7 @@
-/* Homepage-only publication presentation; shared site styles stay unchanged. */
+/* Homepage spotlight uses the existing site's blue palette. */
 #papers {
-  --paper-accent: #7d3880;
-  --paper-tint: #faf6fc;
+  --paper-accent: #1772d0;
+  --paper-tint: #f5f9ff;
   scroll-margin-top: 90px;
 }
 #papers .papers-heading {
@@ -9,74 +9,83 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 24px;
+  margin-bottom: 30px;
 }
 #papers h2 { border-color: var(--paper-accent); margin-bottom: 10px; }
-#papers .papers-intro { color: #59535e; font-size: 0.95rem; }
-#papers .papers-scroll-hint { color: #59535e; font-size: 0.8rem; white-space: nowrap; }
+#papers .papers-intro { color: #555f6c; font-size: 0.95rem; }
+#papers .papers-scroll-hint { color: #555f6c; font-size: 0.8rem; white-space: nowrap; }
 #papers .paper {
   position: relative;
   align-items: center;
   gap: 28px;
-  padding: 28px 24px;
-  margin: 0 0 18px;
+  padding: 30px 24px;
+  margin: 0 0 34px;
   min-height: 238px;
-  border: 1px solid #e7e1e9;
-  border-left: 3px solid transparent;
-  border-radius: 10px;
+  border: 1px solid #e3e9f1;
+  border-radius: 14px;
   background: #fff;
-  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 320ms ease, border-color 320ms ease, box-shadow 420ms ease;
   scroll-margin-top: 100px;
 }
-#papers .paper-image { flex: 0 0 224px; overflow: hidden; border-radius: 5px; }
+#papers .paper-image { flex: 0 0 224px; overflow: hidden; border-radius: 7px; }
 #papers .paper-image img {
   display: block;
   width: 100%;
   height: 158px;
   object-fit: contain;
-  background: #f5f4f6;
+  background: #f3f6fa;
   box-shadow: none;
-  transform: scale(1);
-  transition: transform 260ms ease;
+  opacity: 1;
+  transition: opacity 320ms ease;
 }
 #papers .paper-content { flex: 1; min-width: 0; }
-#papers .paper-title { font-size: 1.08rem; line-height: 1.4; color: #2e2534; }
-#papers .paper-authors { font-size: 0.8rem; color: #59535e; line-height: 1.6; }
-#papers .paper-venue { color: #67566c; font-size: 0.83rem; }
-#papers .paper-summary { color: #45404b; font-size: 0.92rem; line-height: 1.6; margin-top: 10px; }
+#papers .paper-title { font-size: 1.08rem; line-height: 1.4; color: #1a1a2e; }
+#papers .paper-authors { font-size: 0.8rem; color: #414b59; line-height: 1.6; }
+#papers .paper-venue { color: #556170; font-size: 0.83rem; }
+#papers .paper-summary { color: #3c4654; font-size: 0.92rem; line-height: 1.6; margin-top: 10px; }
 #papers .paper-links { margin-top: 12px; font-size: 0.85rem; }
-#papers .paper-links a { color: var(--paper-accent); font-weight: 500; }
+#papers .paper-links a { color: #1266b8; font-weight: 500; }
+#papers .paper-title, #papers .paper-authors, #papers .paper-venue,
+#papers .paper-summary, #papers .paper-links a { transition: color 320ms ease; }
 #papers .paper-links a:focus-visible,
 #papers .paper-image a:focus-visible { outline: 2px solid var(--paper-accent); outline-offset: 4px; }
+#papers.has-focused-paper .paper:not(.is-focused) {
+  transform: scale(0.965);
+  background: #fafbfc;
+  border-color: #eef1f5;
+  box-shadow: none;
+}
+#papers.has-focused-paper .paper:not(.is-focused) .paper-image img { opacity: 0.55; }
+#papers.has-focused-paper .paper:not(.is-focused) .paper-title,
+#papers.has-focused-paper .paper:not(.is-focused) .paper-authors,
+#papers.has-focused-paper .paper:not(.is-focused) .paper-venue,
+#papers.has-focused-paper .paper:not(.is-focused) .paper-summary { color: #626e7c; }
+#papers.has-focused-paper .paper:not(.is-focused) .paper-links a { color: #526780; }
 #papers .paper.is-focused {
+  z-index: 1;
+  transform: scale(1.035);
   background: var(--paper-tint);
-  border-color: #c5aecb;
-  border-left-color: var(--paper-accent);
-  box-shadow: 0 10px 28px rgba(73, 39, 83, 0.07);
+  border-color: #a8c6e8;
+  box-shadow: 0 18px 45px rgba(23, 75, 128, 0.13);
 }
-#papers .paper.is-focused .paper-image img { transform: scale(1.025); }
-#papers .paper.is-focused .paper-title { color: var(--paper-accent); }
-#papers .paper-focus-marker {
-  position: absolute;
-  right: 18px;
-  top: 8px;
-  color: var(--paper-accent);
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
-  opacity: 0;
-  transition: opacity 220ms ease;
-  pointer-events: none;
-}
-#papers .paper.is-focused .paper-focus-marker { opacity: 1; }
+#papers .paper.is-focused .paper-title { color: #125ca6; }
 @media (max-width: 700px) {
-  #papers .paper { flex-direction: column; align-items: stretch; gap: 18px; padding: 26px 20px 20px; }
+  #papers .paper { flex-direction: column; align-items: stretch; gap: 18px; padding: 24px 20px; margin-bottom: 26px; }
   #papers .paper-image { flex: none; width: 100%; }
   #papers .paper-image img { height: 190px; }
   #papers .papers-heading { align-items: flex-start; }
   #papers .papers-scroll-hint { display: none; }
   #papers .paper-title { font-size: 1.05rem; }
+  #papers .paper.is-focused { transform: scale(1.018); }
+  #papers.has-focused-paper .paper:not(.is-focused) { transform: scale(0.975); }
 }
 @media (prefers-reduced-motion: reduce) {
-  #papers .paper, #papers .paper-image img, #papers .paper-focus-marker { transition: none; }
-  #papers .paper.is-focused .paper-image img { transform: none; }
+  #papers .paper, #papers .paper-image img, #papers .paper-title,
+  #papers .paper-authors, #papers .paper-venue, #papers .paper-summary,
+  #papers .paper-links a { transition: none; }
+  #papers .paper.is-focused,
+  #papers.has-focused-paper .paper:not(.is-focused) { transform: none; }
 }
