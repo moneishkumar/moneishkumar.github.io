@@ -27,6 +27,15 @@
       return;
     }
     var height = window.innerHeight;
+    var scrollRoot = document.scrollingElement || document.documentElement;
+    var maxScroll = scrollRoot.scrollHeight - scrollRoot.clientHeight;
+    var last = cards[cards.length - 1];
+    var lastRect = last.getBoundingClientRect();
+    if (maxScroll > 0 && scrollRoot.scrollTop >= maxScroll - 2 &&
+        lastRect.bottom > 80 && lastRect.top < height) {
+      select(last);
+      return;
+    }
     var anchor = Math.max(120, height * 0.48);
     var nearest = null;
     var distance = Infinity;
