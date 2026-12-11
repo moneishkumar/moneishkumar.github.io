@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Moneish Kumar | Research Engineer</title>
     <link rel="stylesheet" href="assets/css/main.css?v=2">
+    <link rel="stylesheet" href="assets/css/papers.css?v=1">
     <link rel="icon" type="image/png" href="images/circle_image-modified.png">
 </head>
 <body>
@@ -70,8 +71,11 @@
             </p>
         </section>
 
-        <section id="papers">
-            <h2>Papers</h2>
+        <section id="papers" aria-labelledby="papers-title">
+            <div class="papers-heading">
+                <div><h2 id="papers-title">Papers</h2><p class="papers-intro">Gaze, 3D reconstruction, and human interaction.</p></div>
+                <span class="papers-scroll-hint">Scroll to explore <span aria-hidden="true">↓</span></span>
+            </div>
 
             <div class="paper">
                 <div class="paper-image"><a href="focus/"><img src="focus/conversation-poster.jpg" alt="FOCUS gaze in a natural conversation"></a></div>
@@ -79,6 +83,7 @@
                     <span class="paper-title">FOCUS: Fixation from Omnidirectional Capture of Unconstrained Subjects</span>
                     <p class="paper-authors"><strong>Moneish Kumar</strong>, Andrew Saba, Angelina Mitchell, Casey Fitzgerald, Claire McLean, Makenzie Meendering, Tristan Neil Rowdy Swartz, Miles Levrio, Jacob Sandakly, Steven Krenn, Vasu Agrawal, Michael Zollhoefer</p>
                     <p class="paper-venue">arXiv, 2026</p>
+                    <p class="paper-summary">Recover per-eye 3D gaze from existing multi-view recordings, without target-based subject calibration.</p>
                     <div class="paper-links">
                         <a href="https://arxiv.org/abs/2612.06670">Paper</a> /
                         <a href="focus/">Project Page</a>
@@ -92,6 +97,7 @@
                     <span class="paper-title">Seamless Interaction: Dyadic Audiovisual Motion Modeling and Large-Scale Dataset</span>
                     <p class="paper-authors">Vasu Agrawal, ..., <strong>Moneish Kumar</strong>, ..., Michael Zollhoefer et al.</p>
                     <p class="paper-venue">arXiv, 2025</p>
+                    <p class="paper-summary">Dyadic audiovisual motion modeling and a large-scale interaction dataset.</p>
                     <div class="paper-links">
                         <a href="https://arxiv.org/abs/2506.22554">Paper</a> /
                         <a href="https://ai.meta.com/research/publications/seamless-interaction-dyadic-audiovisual-motion-modeling-and-large-scale-dataset/">Project Page</a>
@@ -105,6 +111,7 @@
                     <span class="paper-title">Embody 3D: A Large-scale Multimodal Motion and Behavior Dataset</span>
                     <p class="paper-authors">Claire McLean, Makenzie Meendering, Tristan Swartz, ..., <strong>Moneish Kumar</strong>, ..., Michael Zollhoefer et al.</p>
                     <p class="paper-venue">arXiv, 2025</p>
+                    <p class="paper-summary">A large-scale multimodal dataset of human motion and behavior.</p>
                     <div class="paper-links">
                         <a href="https://arxiv.org/abs/2510.16258">Paper</a> /
                         <a href="https://www.meta.com/emerging-tech/codec-avatars/embody-3d/">Project Page</a>
@@ -118,9 +125,24 @@
                     <span class="paper-title">Cameras as Rays: Pose Estimation via Ray Diffusion</span>
                     <p class="paper-authors">Jason Y. Zhang, Amy Lin, <strong>Moneish Kumar</strong>, Tzu-Hsuan Yang, Deva Ramanan, Shubham Tulsiani</p>
                     <p class="paper-venue">ICLR, 2024 (Oral)</p>
+                    <p class="paper-summary">Camera pose estimation through ray diffusion.</p>
                     <div class="paper-links">
                         <a href="https://arxiv.org/abs/2402.14817">Paper</a> /
                         <a href="https://jasonyzhang.com/RayDiffusion">Project Page</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="paper">
+                <div class="paper-image"><img src="images/gif_2.gif" alt="S2RF semantic radiance-field stylization" loading="lazy"></div>
+                <div class="paper-content">
+                    <span class="paper-title">S2RF: Semantically Stylized Radiance Fields</span>
+                    <p class="paper-authors"><strong>Moneish Kumar</strong>, Neeraj Panse, Dishani Lahiri</p>
+                    <p class="paper-venue">ICCV Workshops, 2023</p>
+                    <p class="paper-summary">Semantic control for stylizing radiance fields.</p>
+                    <div class="paper-links">
+                        <a href="https://doi.org/10.1109/ICCVW60793.2023.00317">Paper</a> /
+                        <a href="https://dishanil.github.io/S2TRF/">Project Page</a>
                     </div>
                 </div>
             </div>
@@ -131,6 +153,7 @@
                     <span class="paper-title">Gazed — Gaze-Guided Cinematic Editing of Wide-Angle Monocular Video Recordings</span>
                     <p class="paper-authors">K L Bhanu Moorthy, <strong>Moneish Kumar</strong>, Ramanathan Subramanian, Vineet Gandhi</p>
                     <p class="paper-venue">CHI, 2020</p>
+                    <p class="paper-summary">Gaze-guided cinematic editing for wide-angle video.</p>
                     <div class="paper-links">
                         <a href="https://arxiv.org/pdf/2010.11886.pdf">Paper</a> /
                         <a href="https://www.youtube.com/watch?v=b17-aJLDhg8">Demo</a>
@@ -144,6 +167,7 @@
                     <span class="paper-title">Watch to Edit: Video Retargeting Using Gaze</span>
                     <p class="paper-authors"><strong>Moneish Kumar</strong>*, Kranthi Kumar Rachavarapu*, Vineet Gandhi, Ramanathan Subramanian</p>
                     <p class="paper-venue">Eurographics, 2018</p>
+                    <p class="paper-summary">Use gaze to guide video retargeting.</p>
                     <div class="paper-links">
                         <a href="https://arxiv.org/pdf/1807.03125.pdf">Paper</a> /
                         <a href="https://www.youtube.com/watch?v=Tyre691Q8Cg">Demo</a>
@@ -157,6 +181,7 @@
                     <span class="paper-title">Zooming On All Actors: Automatic Focus+Context Split Screen Video Generation</span>
                     <p class="paper-authors"><strong>Moneish Kumar</strong>, Vineet Gandhi, Rémi Ronfard, Michael Gleicher</p>
                     <p class="paper-venue">Eurographics, 2017</p>
+                    <p class="paper-summary">Keep every actor visible with automatic focus-and-context split screens.</p>
                     <div class="paper-links">
                         <a href="https://inria.hal.science/hal-01482165/document">Paper</a> /
                         <a href="https://team.inria.fr/imagine/zooming-on-all-actors-automatic-focuscontext-split-screen-video-generation/">Demo</a>
@@ -165,33 +190,6 @@
             </div>
         </section>
 
-        <section id="projects">
-            <h2>Selected Projects</h2>
-
-            <div class="paper">
-                <div class="paper-image"><img src="images/gif_2.gif" alt="S2NeRF"></div>
-                <div class="paper-content">
-                    <span class="paper-title">S2NeRF: Semantically Stylized Neural Radiance Fields</span>
-                    <p class="paper-authors"><strong>Moneish Kumar</strong>, Dishani Lahiri, Neeraj Panse, Rupanjali Kukal</p>
-                    <p class="paper-venue">Learning for 3D Vision, Course Project</p>
-                    <div class="paper-links">
-                        <a href="https://dishanil.github.io/S2TRF/">Project Website</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="paper">
-                <div class="paper-image"><img src="images/coded_aperture_edited.jpg" alt="Coded Aperture"></div>
-                <div class="paper-content">
-                    <span class="paper-title">Coded Aperture to Obtain Depth and Focus Image</span>
-                    <p class="paper-authors"><strong>Moneish Kumar</strong></p>
-                    <p class="paper-venue">Computational Photography, Course Project</p>
-                    <div class="paper-links">
-                        <a href="images/report.pdf">Report</a>
-                    </div>
-                </div>
-            </div>
-        </section>
     </main>
 
     <footer>
@@ -208,5 +206,6 @@
     </footer>
 
     <script src="assets/js/main.js?v=2"></script>
+    <script src="assets/js/papers.js?v=1"></script>
 </body>
 </html>
