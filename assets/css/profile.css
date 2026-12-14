@@ -1,0 +1,104 @@
+/* Profile resources and affiliations use the homepage's blue/white palette. */
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 1.4rem;
+}
+.profile-links a,
+footer .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid #d9e4ef;
+  border-radius: 8px;
+  background: #fff;
+  color: #1266b8;
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.profile-links a:hover,
+footer .footer-links a:hover {
+  background: #f0f6fd;
+  border-color: #9ebfe2;
+  opacity: 1;
+}
+.profile-links a.profile-cv {
+  color: #fff;
+  background: #1266b8;
+  border-color: #1266b8;
+}
+.profile-links a.profile-cv:hover { background: #0e559b; }
+.profile-links svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.profile-links .link-arrow { font-size: 0.85rem; }
+.profile-links a:focus-visible,
+footer .footer-links a:focus-visible,
+.affiliation-logo:focus-visible {
+  outline: 2px solid #1772d0;
+  outline-offset: 4px;
+}
+footer .footer-links { gap: 9px; }
+#affiliations { margin-top: 22px; scroll-margin-top: 90px; }
+#affiliations h2 { margin-bottom: 12px; }
+.affiliations-intro { color: #556170; font-size: 0.95rem; margin-bottom: 24px; }
+.affiliations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.affiliation {
+  min-width: 0;
+  padding: 20px 14px 24px;
+  text-align: center;
+  border: 1px solid #e3e9f1;
+  border-radius: 10px;
+  background: #fff;
+}
+.affiliation-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 185px;
+  margin: 0 auto 18px;
+  padding: 10px;
+}
+.affiliation-logo:hover { opacity: 1; }
+.affiliation-logo img {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  max-height: 165px;
+  height: auto;
+  object-fit: contain;
+}
+.affiliation-logo img.cmu-logo { width: 150px; max-width: 150px; }
+.affiliation h3 { color: #1a1a2e; font-size: 0.95rem; line-height: 1.4; margin-bottom: 7px; }
+.affiliation p { color: #414b59; font-size: 0.84rem; line-height: 1.5; }
+.affiliation p.affiliation-detail { color: #556170; font-size: 0.8rem; margin-top: 4px; }
+@media (max-width: 760px) {
+  .affiliations-grid { grid-template-columns: 1fr; gap: 14px; }
+  .affiliation { padding: 18px 20px 22px; }
+  .affiliation-logo { height: 180px; margin-bottom: 12px; }
+}
+@media (max-width: 480px) {
+  .profile-links { gap: 8px; }
+  .profile-links a { padding: 9px 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-links a, footer .footer-links a { transition: none; }
+}
