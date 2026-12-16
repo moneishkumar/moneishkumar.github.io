@@ -103,7 +103,7 @@ class ProfileTest(unittest.TestCase):
                 self.assertIn("noopener", link.attrs["rel"])
 
     def test_new_styles_are_scoped_responsive_and_accessible(self):
-        self.assertIn("assets/css/profile.css?v=2", self.html)
+        self.assertIn("assets/css/profile.css?v=3", self.html)
         self.assertIn("grid-template-columns: repeat(3, minmax(0, 1fr))", self.css)
         self.assertIn("@media (max-width: 760px)", self.css)
         self.assertIn("grid-template-columns: 1fr", self.css)

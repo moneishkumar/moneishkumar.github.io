@@ -53,7 +53,7 @@ class VisitorsTest(unittest.TestCase):
         self.assertEqual(parsed.scheme, "https")
         self.assertEqual(parsed.netloc, "mapmyvisitors.com")
         self.assertEqual(parsed.path, "/map.js")
-        self.assertEqual(parse_qs(parsed.query), {"cl": ["ffffff"], "w": ["300"], "t": ["n"], "d": [WIDGET_ID]})
+        self.assertEqual(parse_qs(parsed.query), {"cl": ["ffffff"], "w": ["a"], "t": ["n"], "d": [WIDGET_ID]})
         self.assertNotIn("globe.js", self.html)
         self.assertNotIn("mmvst_globe", self.html)
         self.assertEqual(attrs["type"], "text/javascript")
@@ -67,19 +67,18 @@ class VisitorsTest(unittest.TestCase):
         self.assertNotIn("privacyflow.js", self.html)
         self.assertNotIn("googletagmanager.com", self.html)
 
-    def test_disclosure_and_no_script_fallback(self):
-        self.assertIn("processes IP addresses and visit metadata", self.html)
-        self.assertIn("does not request GPS access", self.html)
-        self.assertIn("https://mapmyvisitors.com/b/policy", self.html)
+    def test_requested_paragraph_removed_and_no_script_fallback(self):
+        self.assertNotIn("This third-party widget processes", self.html)
+        self.assertNotIn('class="visitor-map-note"', self.html)
         self.assertIn("<noscript>", self.html)
         self.assertNotIn("Visitor map setup is pending", self.html)
         self.assertNotIn("No visitor tracking is active yet", self.html)
 
     def test_centered_responsive_wrapper_and_cache_bust(self):
-        self.assertIn("max-width: 360px", self.css)
+        self.assertIn("max-width: 548px", self.css)
         self.assertIn("margin: 22px auto", self.css)
         self.assertIn(".visitor-map-frame img, .visitor-map-frame iframe { max-width: 100%; }", self.css)
-        self.assertIn("assets/css/profile.css?v=2", self.html)
+        self.assertIn("assets/css/profile.css?v=3", self.html)
         self.assertEqual(self.css.count("{"), self.css.count("}"))
 
     def test_preserves_unique_ids_and_existing_features(self):

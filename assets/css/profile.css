@@ -91,10 +91,10 @@ footer .footer-links { gap: 9px; }
 .affiliation p { color: #414b59; font-size: 0.84rem; line-height: 1.5; }
 .affiliation p.affiliation-detail { color: #556170; font-size: 0.8rem; margin-top: 4px; }
 #visitor-map { margin-top: 22px; scroll-margin-top: 90px; }
-.visitor-map-intro, .visitor-map-note { color: #556170; font-size: 0.9rem; }
+.visitor-map-intro { color: #556170; font-size: 0.9rem; }
 .visitor-map-frame {
   width: 100%;
-  max-width: 360px;
+  max-width: 548px;
   margin: 22px auto;
   padding: 24px;
   border: 1px solid #e3e9f1;
@@ -105,7 +105,6 @@ footer .footer-links { gap: 9px; }
 }
 .visitor-map-frame img, .visitor-map-frame iframe { max-width: 100%; }
 .visitor-map-status { color: #556170; font-size: 0.9rem; }
-.visitor-map-note { max-width: 640px; margin: 0 auto; text-align: center; }
 @media (max-width: 760px) {
   .affiliations-grid { grid-template-columns: 1fr; gap: 14px; }
   .affiliation { padding: 18px 20px 22px; }
