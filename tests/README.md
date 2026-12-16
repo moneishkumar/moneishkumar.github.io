@@ -15,4 +15,4 @@ The FOCUS tests verify the centering CSS contract and three video selectors. The
 
 The profile tests check affiliation placement, three local logo assets, accessible resource links, responsive styling, and preservation of the Papers section.
 
-The visitor tests validate the owner-supplied HTTPS MapMyVisitors globe embed, placement after Affiliations, processing notice and responsive wrapper. They never execute the tracker or read visitor data; live widget rendering and dashboard visibility require a separate check.
+The visitor tests validate the owner-supplied HTTPS MapMyVisitors 2D map embed, placement after Affiliations, processing notice and responsive wrapper. They never execute the tracker or read visitor data; live widget rendering and dashboard visibility require a separate check.

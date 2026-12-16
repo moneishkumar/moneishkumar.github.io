@@ -39,21 +39,23 @@ class VisitorsTest(unittest.TestCase):
         cls.css = (ROOT / "assets/css/profile.css").read_text()
         cls.page = Page(cls.html)
 
-    def test_globe_is_after_affiliations(self):
+    def test_map_is_after_affiliations(self):
         ids = self.page.sections
         self.assertEqual(ids.index("visitor-map"), ids.index("affiliations") + 1)
         self.assertLess(self.html.index('id="visitor-map"'), self.html.index("</main>"))
 
     def test_exact_owner_supplied_widget_over_https(self):
-        widgets = [item for item in self.page.scripts if item[1].get("id") == "mmvst_globe"]
+        widgets = [item for item in self.page.scripts if item[1].get("id") == "mapmyvisitors"]
         self.assertEqual(len(widgets), 1)
         section, attrs = widgets[0]
         self.assertEqual(section, "visitor-map")
         parsed = urlparse(attrs["src"])
         self.assertEqual(parsed.scheme, "https")
         self.assertEqual(parsed.netloc, "mapmyvisitors.com")
-        self.assertEqual(parsed.path, "/globe.js")
-        self.assertEqual(parse_qs(parsed.query), {"d": [WIDGET_ID]})
+        self.assertEqual(parsed.path, "/map.js")
+        self.assertEqual(parse_qs(parsed.query), {"cl": ["ffffff"], "w": ["300"], "t": ["n"], "d": [WIDGET_ID]})
+        self.assertNotIn("globe.js", self.html)
+        self.assertNotIn("mmvst_globe", self.html)
         self.assertEqual(attrs["type"], "text/javascript")
         self.assertNotIn("async", attrs)
         self.assertNotIn("defer", attrs)
