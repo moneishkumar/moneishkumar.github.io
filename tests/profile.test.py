@@ -102,8 +102,23 @@ class ProfileTest(unittest.TestCase):
             if link.attrs.get("target") == "_blank":
                 self.assertIn("noopener", link.attrs["rel"])
 
+    def test_header_consolidates_navigation(self):
+        header = self.html.split('<header', 1)[1].split('</header>', 1)[0]
+        self.assertNotIn('Moneish Kumar', header)
+        self.assertIn('<h1>Moneish Kumar</h1>', self.html)
+        self.assertIn('href="index.html"', header)
+        self.assertIn('href="blog/index.html"', header)
+        self.assertEqual(self.html.count('class="profile-links"'), 1)
+        self.assertIn('class="profile-links"', header)
+        destinations = [e.attrs['href'] for e in self.page.elements if e.tag == 'a']
+        resources = [e for e in self.page.elements if e.tag == 'a' and e.inside('class', 'profile-links')]
+        for link in resources:
+            self.assertEqual(destinations.count(link.attrs['href']), 1)
+            self.assertTrue(link.attrs.get('title'))
+            self.assertTrue(any(c.tag == 'span' for c in link.children))
+
     def test_new_styles_are_scoped_responsive_and_accessible(self):
-        self.assertIn("assets/css/profile.css?v=4", self.html)
+        self.assertIn("assets/css/profile.css?v=5", self.html)
         self.assertIn("grid-template-columns: repeat(3, minmax(0, 1fr))", self.css)
         self.assertIn("@media (max-width: 760px)", self.css)
         self.assertIn("grid-template-columns: 1fr", self.css)

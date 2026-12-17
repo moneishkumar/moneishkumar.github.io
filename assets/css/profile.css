@@ -1,12 +1,28 @@
 /* Profile resources and affiliations use the homepage's blue/white palette. */
-.profile-links {
+body.homepage { padding-top: 0; }
+.home-bar { position: sticky; }
+.home-bar .container {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 1.4rem;
+  gap: 8px;
+  min-height: 70px;
+  padding-block: 10px;
 }
-.profile-links a,
-footer .footer-links a {
+.home-bar nav { height: auto; gap: 8px; flex-wrap: wrap; }
+.site-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #414b59;
+}
+.site-links a:first-child { padding-left: 0; }
+.site-links a[aria-current], .site-links a:hover { color: #1266b8; opacity: 1; }
+.profile-links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -23,8 +39,7 @@ footer .footer-links a {
   text-decoration: none;
   transition: background-color 180ms ease, border-color 180ms ease;
 }
-.profile-links a:hover,
-footer .footer-links a:hover {
+.profile-links a:hover {
   background: #f0f6fd;
   border-color: #9ebfe2;
   opacity: 1;
@@ -45,14 +60,11 @@ footer .footer-links a:hover {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.profile-links .link-arrow { font-size: 0.85rem; }
-.profile-links a:focus-visible,
-footer .footer-links a:focus-visible,
+.home-bar a:focus-visible,
 .affiliation-logo:focus-visible {
   outline: 2px solid #1772d0;
   outline-offset: 4px;
 }
-footer .footer-links { gap: 9px; }
 #affiliations { margin-top: 22px; scroll-margin-top: 90px; }
 #affiliations h2 { margin-bottom: 12px; }
 .affiliations-intro { color: #556170; font-size: 0.95rem; margin-bottom: 24px; }
@@ -96,11 +108,25 @@ footer .footer-links { gap: 9px; }
   .affiliations-grid { grid-template-columns: 1fr; gap: 14px; }
   .affiliation { padding: 18px 20px 22px; }
   .affiliation-logo { height: 180px; margin-bottom: 12px; }
+  .home-bar .container { min-height: 60px; padding-inline: 12px; }
+  .home-bar nav { gap: 4px; }
+  .profile-links a { width: 40px; padding: 0; }
+  .profile-links svg { width: 19px; height: 19px; }
+  .profile-links .profile-cv svg { display: none; }
+  .profile-links a:not(.profile-cv) span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
-@media (max-width: 480px) {
-  .profile-links { gap: 8px; }
-  .profile-links a { padding: 9px 11px; }
+@media (max-width: 360px) {
+  .home-bar .container { padding-inline: 8px; gap: 4px; }
+  .home-bar nav { gap: 2px; }
+  .site-links a { padding-inline: 4px; font-size: 0.84rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .profile-links a, footer .footer-links a { transition: none; }
+  .home-bar a { transition: none; }
 }
