@@ -15,4 +15,4 @@ The FOCUS tests verify the centering CSS contract and three video selectors. The
 
 The profile tests check affiliation placement, three local logo assets, accessible resource links, responsive styling, and preservation of the Papers section.
 
-The visitor tests validate the HTTPS MapMyVisitors 2D map embed, placement after Affiliations, responsive auto-sizing and removal of the paragraph requested by the owner. They never execute the tracker or read visitor data; live widget rendering and dashboard visibility require a separate check.
+The visitor tests check the local heatmap, map controls, geography and counter endpoint. Run `node _counter/test.mjs` with Node 22.13 or newer to check the Worker against an in-memory database. Neither test sends live visits.

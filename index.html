@@ -6,7 +6,7 @@
     <title>Moneish Kumar | Research Engineer</title>
     <link rel="stylesheet" href="assets/css/main.css?v=2">
     <link rel="stylesheet" href="assets/css/papers.css?v=2">
-    <link rel="stylesheet" href="assets/css/profile.css?v=3">
+    <link rel="stylesheet" href="assets/css/profile.css?v=4">
     <link rel="icon" type="image/png" href="images/circle_image-modified.png">
 </head>
 <body>
@@ -217,11 +217,10 @@
 
         <section id="visitor-map" aria-labelledby="visitor-map-title">
             <h2 id="visitor-map-title">Visitors around the world</h2>
-            <p class="visitor-map-intro">A 2D map of approximate visitor locations, updated by MapMyVisitors.</p>
-            <div class="visitor-map-frame" id="mapmyvisitors-container">
-                <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=ffffff&amp;w=a&amp;t=n&amp;d=UNLU-VNFxZJ9OK2Q9WuXCGb3cOOLyI-To3cMm80X5fo"></script>
-                <noscript><p class="visitor-map-status">Enable JavaScript to view the visitor map.</p></noscript>
+            <div id="visitor-heatmap" data-endpoint="https://mk-homepage-views.moneish04.workers.dev/views">
+                <noscript>Enable JavaScript to view the visitor heatmap.</noscript>
             </div>
+            <script defer src="assets/visitors/map.js?v=1"></script>
         </section>
 
     </main>
