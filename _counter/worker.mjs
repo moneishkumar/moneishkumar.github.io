@@ -14,7 +14,13 @@ export default {
     if (request.headers.get('Origin') !== ORIGIN) return empty(403);
     if (request.method === 'OPTIONS') return empty(204);
     if (request.method === 'POST') {
-      if (request.headers.get('X-Page-View') !== '1' || request.body !== null) return empty(400);
+      if (request.headers.get('X-Page-View') !== '1') return empty(400);
+      // workerd can supply a stream even when a browser POST has zero bytes.
+      if (request.body !== null) {
+        for await (const chunk of request.body) {
+          if (chunk.byteLength > 0) return empty(400);
+        }
+      }
       const country = request.cf?.country;
       if (!/^[A-Z]{2}$/.test(country ?? '') || country === 'XX' || country === 'ZZ') return empty(204);
       // Only the edge-provided country code reaches D1. Counts are views, not unique people.
