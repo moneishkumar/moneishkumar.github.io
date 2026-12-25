@@ -106,8 +106,6 @@ class ProfileTest(unittest.TestCase):
         header = self.html.split('<header', 1)[1].split('</header>', 1)[0]
         self.assertNotIn('Moneish Kumar', header)
         self.assertIn('<h1>Moneish Kumar</h1>', self.html)
-        self.assertIn('href="index.html"', header)
-        self.assertIn('href="blog/index.html"', header)
         self.assertEqual(self.html.count('class="profile-links"'), 1)
         self.assertIn('class="profile-links"', header)
         destinations = [e.attrs['href'] for e in self.page.elements if e.tag == 'a']
@@ -131,8 +129,15 @@ class ProfileTest(unittest.TestCase):
             self.assertIn('/assets/css/profile.css?v=6', styles)
             links = [e for e in page.elements if e.tag == 'a' and e.inside('class', 'home-bar')]
             self.assertEqual(len(links), 7)
-            active = [urljoin(path, e.attrs['href']) for e in links if e.attrs.get('aria-current') == 'page']
-            self.assertEqual(active, [path])
+            directory = urljoin(path, './')
+            for entry in (path, directory):
+                with self.subTest(entry=entry):
+                    destinations = [urljoin(entry, e.attrs['href']) for e in links
+                                    if e.inside('class', 'site-links')]
+                    self.assertEqual(destinations, ['/', '/blog/'])
+                    active = [urljoin(entry, e.attrs['href']) for e in links
+                              if e.attrs.get('aria-current') == 'page']
+                    self.assertEqual(active, [directory])
             bars.append([(urljoin(path, e.attrs['href']), e.attrs.get('title'), e.attrs.get('rel'))
                          for e in links])
         self.assertEqual(bars[0], bars[1])
