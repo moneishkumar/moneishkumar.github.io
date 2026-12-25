@@ -117,8 +117,28 @@ class ProfileTest(unittest.TestCase):
             self.assertTrue(link.attrs.get('title'))
             self.assertTrue(any(c.tag == 'span' for c in link.children))
 
+    def test_blog_matches_home_navigation(self):
+        from urllib.parse import urljoin
+
+        blog = (ROOT / 'blog/index.html').read_text()
+        self.assertNotIn('class="footer-links"', blog)
+        bars = []
+        for path, markup in [('/index.html', self.html), ('/blog/index.html', blog)]:
+            page = Page(markup)
+            self.assertIn('class="with-site-bar"', markup)
+            styles = [urljoin(path, e.attrs['href']) for e in page.elements
+                      if e.tag == 'link' and e.attrs.get('rel') == 'stylesheet']
+            self.assertIn('/assets/css/profile.css?v=6', styles)
+            links = [e for e in page.elements if e.tag == 'a' and e.inside('class', 'home-bar')]
+            self.assertEqual(len(links), 7)
+            active = [urljoin(path, e.attrs['href']) for e in links if e.attrs.get('aria-current') == 'page']
+            self.assertEqual(active, [path])
+            bars.append([(urljoin(path, e.attrs['href']), e.attrs.get('title'), e.attrs.get('rel'))
+                         for e in links])
+        self.assertEqual(bars[0], bars[1])
+
     def test_new_styles_are_scoped_responsive_and_accessible(self):
-        self.assertIn("assets/css/profile.css?v=5", self.html)
+        self.assertIn("assets/css/profile.css?v=6", self.html)
         self.assertIn("grid-template-columns: repeat(3, minmax(0, 1fr))", self.css)
         self.assertIn("@media (max-width: 760px)", self.css)
         self.assertIn("grid-template-columns: 1fr", self.css)

@@ -1,5 +1,5 @@
-/* Profile resources and affiliations use the homepage's blue/white palette. */
-body.homepage { padding-top: 0; }
+/* The sticky bar stays in the flow, unlike the legacy fixed header. */
+body.with-site-bar { padding-top: 0; }
 .home-bar { position: sticky; }
 .home-bar .container {
   display: flex;
