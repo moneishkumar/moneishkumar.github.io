@@ -4,6 +4,23 @@
   if (!section) return;
   var cards = Array.from(section.querySelectorAll('.paper'));
   if (!cards.length) return;
+  // Use the first public release (YYYY-MM-DD), not the date of a later revision.
+  var today = new Date().toISOString().slice(0, 10);
+  section.querySelectorAll('.paper-venue[data-published]').forEach(function (venue) {
+    var published = venue.dataset.published;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(published) || published > today) return;
+    var start = new Date(published);
+    if (isNaN(start.getTime()) || start.toISOString().slice(0, 10) !== published) return;
+    // Clamp the anniversary to the last day of shorter months, e.g. Aug 31 → Feb 28.
+    var expiry = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 7, 0));
+    expiry.setUTCDate(Math.min(start.getUTCDate(), expiry.getUTCDate()));
+    if (today >= expiry.toISOString().slice(0, 10)) return;
+    var badge = document.createElement('span');
+    badge.className = 'paper-new';
+    badge.textContent = 'New';
+    venue.after(badge);
+  });
+
   var current = null;
   var queued = false;
 

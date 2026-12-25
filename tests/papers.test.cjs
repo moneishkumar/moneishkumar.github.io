@@ -15,16 +15,23 @@ function run(options = {}) {
     contains(el) { return el.card === this; },
     classList: { toggle(k, selected) { if (selected) cards[i].classes.add(k); else cards[i].classes.delete(k); } }
   }));
+  const badges = [];
+  const venues = (options.dates || []).map(published => ({
+    dataset: { published }, after(badge) { badges.push([published, badge.className, badge.textContent]); }
+  }));
   const sectionClasses = new Set();
   const section = {
     events: {}, classes: sectionClasses,
     classList: { toggle(k, on) { if (on) sectionClasses.add(k); else sectionClasses.delete(k); } },
-    querySelectorAll(s) { return s === '.paper' ? cards : images; },
+    querySelectorAll(s) {
+      return { '.paper': cards, 'img': images, '.paper-venue[data-published]': venues }[s];
+    },
     addEventListener(k, fn) { this.events[k] = fn; }
   };
   const scrollingElement = { scrollHeight: 4000, clientHeight: 800, scrollTop: 100 };
   const document = {
     scrollingElement, documentElement: scrollingElement,
+    createElement(tag) { assert.equal(tag, 'span'); return {}; },
     activeElement: { matches() { return false; } },
     getElementById() { return options.noSection ? null : section; }
   };
@@ -33,10 +40,13 @@ function run(options = {}) {
     addEventListener(k, fn, config) { events[k] = { fn, config }; },
     requestAnimationFrame(fn) { frames.push(fn); }
   };
-  vm.runInNewContext(source, { document, window, Array, Infinity, Boolean });
+  class TestDate extends Date {
+    constructor(...args) { super(...(args.length ? args : [options.today || '2026-12-25'])); }
+  }
+  vm.runInNewContext(source, { document, window, Array, Infinity, Boolean, Date: TestDate });
   const active = () => cards.filter(c => c.classes.has('is-focused')).map(c => c.id);
   const flush = () => { while (frames.length) frames.shift()(); };
-  return { cards, images, document, window, section, events, frames, active, flush };
+  return { cards, images, document, window, section, events, frames, active, flush, badges };
 }
 
 function atBottom(r, height = 800, remaining = 0) {
@@ -89,7 +99,23 @@ check('documentElement fallback handles missing scrollingElement', () => {
 check('No Papers section is a no-op', () => { assert.deepEqual(Object.keys(run({ noSection: true }).events), []); });
 check('Empty Papers section is a no-op', () => { assert.deepEqual(Object.keys(run({ empty: true }).events), []); });
 check('Only nearest visible paper is selected normally', () => { assert.deepEqual(run().active(), [0]); });
-check('No labels are inserted', () => { assert(!source.includes('In focus')); assert(run().cards.every(c => c.children.length === 0)); });
+check('Spotlight adds no In focus labels', () => { assert(!source.includes('In focus')); assert(run().cards.every(c => c.children.length === 0)); });
+check('Only recent releases get New, once even after scrolling', () => {
+  const r = run({ dates: ['2026-12-25', '2026-12-04', '2026-06-25', '2025-10-18', '2026-12-26', '2026-11-31', ''] });
+  scroll(r); scroll(r);
+  assert.deepEqual(r.badges, [['2026-12-25', 'paper-new', 'New'], ['2026-12-04', 'paper-new', 'New']]);
+});
+check('FOCUS expires six calendar months after its first release', () => {
+  const dates = ['2026-12-04'];
+  assert.equal(run({ dates, today: '2027-06-03T23:59:59Z' }).badges.length, 1);
+  assert.equal(run({ dates, today: '2027-06-04T00:00:00Z' }).badges.length, 0);
+});
+check('Month-end expiry clamps to February in normal and leap years', () => {
+  for (const [date, lastDay] of [['2026-08-31', '2027-02-28'], ['2027-08-31', '2028-02-29']]) {
+    assert.equal(run({ dates: [date], today: Date.parse(lastDay) - 1 }).badges.length, 1);
+    assert.equal(run({ dates: [date], today: lastDay }).badges.length, 0);
+  }
+});
 check('All eight papers can be selected', () => {
   const r = run(); for (let n = 0; n < 8; n++) {
     r.cards.forEach(c => { c.top = 190 + (c.id - n) * 280; c.bottom = c.top + 240; });

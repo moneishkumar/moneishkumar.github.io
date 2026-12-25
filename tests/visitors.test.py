@@ -78,7 +78,7 @@ class VisitorsTest(unittest.TestCase):
     def test_preserves_homepage(self):
         self.assertEqual(len(self.page.ids), len(set(self.page.ids)))
         self.assertEqual(self.html.count('class="paper"'), 8)
-        self.assertIn('assets/js/papers.js?v=3', self.html)
+        self.assertIn('assets/js/papers.js?v=4', self.html)
         self.assertIn('href="focus/"', self.html)
 
 

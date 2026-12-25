@@ -63,9 +63,11 @@ class ProfileTest(unittest.TestCase):
         self.assertEqual(section.parent.tag, "main")
         self.assertEqual(section.attrs["aria-labelledby"], "affiliations-title")
 
-    def test_three_authentic_local_logos_with_accessible_links(self):
+    def test_five_local_logos_with_accessible_links(self):
         logos = [e for e in self.page.elements if e.tag == "img" and e.inside("class", "affiliation-logo")]
-        self.assertEqual([e.attrs["alt"] for e in logos], ["IIIT Hyderabad", "Carnegie Mellon University", "Meta"])
+        self.assertEqual([e.attrs["alt"] for e in logos], [
+            "IIIT Hyderabad", "Samsung Research", "Carnegie Mellon University", "NVIDIA", "Meta"
+        ])
         for image in logos:
             self.assertTrue((ROOT / image.attrs["src"]).is_file())
             self.assertGreater(int(image.attrs["width"]), 0)
@@ -79,11 +81,13 @@ class ProfileTest(unittest.TestCase):
         folder = ROOT / "images/affiliations"
         self.assertTrue((folder / "iiit-hyderabad.jpg").read_bytes().startswith(b"\xff\xd8"))
         self.assertTrue((folder / "carnegie-mellon.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
-        svg = ET.parse(folder / "meta.svg").getroot()
-        self.assertTrue(svg.tag.endswith("svg"))
-        for element in svg.iter():
-            self.assertNotIn(element.tag.rsplit("}", 1)[-1], {"script", "foreignObject"})
-            self.assertFalse(any(key.startswith("on") for key in element.attrib))
+        self.assertTrue((folder / "samsung-research.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
+        for name in ["meta.svg", "nvidia.svg"]:
+            svg = ET.parse(folder / name).getroot()
+            self.assertTrue(svg.tag.endswith("svg"))
+            for element in svg.iter():
+                self.assertNotIn(element.tag.rsplit("}", 1)[-1], {"script", "foreignObject"})
+                self.assertFalse(any(key.startswith("on") for key in element.attrib))
 
     def test_profile_resource_links_and_decorative_icons(self):
         nav = next(e for e in self.page.elements if e.attrs.get("class") == "profile-links")
@@ -126,7 +130,7 @@ class ProfileTest(unittest.TestCase):
             self.assertIn('class="with-site-bar"', markup)
             styles = [urljoin(path, e.attrs['href']) for e in page.elements
                       if e.tag == 'link' and e.attrs.get('rel') == 'stylesheet']
-            self.assertIn('/assets/css/profile.css?v=6', styles)
+            self.assertIn('/assets/css/profile.css?v=7', styles)
             links = [e for e in page.elements if e.tag == 'a' and e.inside('class', 'home-bar')]
             self.assertEqual(len(links), 7)
             directory = urljoin(path, './')
@@ -143,10 +147,11 @@ class ProfileTest(unittest.TestCase):
         self.assertEqual(bars[0], bars[1])
 
     def test_new_styles_are_scoped_responsive_and_accessible(self):
-        self.assertIn("assets/css/profile.css?v=6", self.html)
-        self.assertIn("grid-template-columns: repeat(3, minmax(0, 1fr))", self.css)
+        self.assertIn("assets/css/profile.css?v=7", self.html)
+        self.assertIn("flex-wrap: wrap", self.css)
         self.assertIn("@media (max-width: 760px)", self.css)
-        self.assertIn("grid-template-columns: 1fr", self.css)
+        for gap, columns in [(48, 5), (24, 3), (12, 2)]:
+            self.assertIn(f"calc((100% - {gap}px) / {columns})", self.css)
         self.assertIn("prefers-reduced-motion", self.css)
         self.assertIn(":focus-visible", self.css)
         self.assertIn("min-height: 40px", self.css)
@@ -157,7 +162,14 @@ class ProfileTest(unittest.TestCase):
     def test_existing_papers_and_video_links_remain(self):
         papers = [e for e in self.page.elements if e.attrs.get("class") == "paper"]
         self.assertEqual(len(papers), 8)
-        self.assertIn("assets/js/papers.js?v=3", self.html)
+        venues = [e for e in self.page.elements if e.inside('class', 'paper') and e.attrs.get('class') == 'paper-venue']
+        self.assertEqual(len(venues), len(papers))
+        self.assertEqual(venues[0].attrs['data-published'], '2026-12-04')
+        self.assertIn('assets/css/papers.css?v=3', self.html)
+        self.assertIn('assets/js/papers.js?v=4', self.html)
+        css = (ROOT / 'assets/css/papers.css').read_text()
+        self.assertIn('@media (prefers-reduced-motion: no-preference)', css)
+        self.assertIn('.paper-new::before', css)
         self.assertIn('href="focus/"', self.html)
         self.assertNotIn("Coded Aperture", self.html)
 
